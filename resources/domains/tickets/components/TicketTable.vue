@@ -14,10 +14,6 @@
         tickets: Ticket[];
     }>();
 
-    const emit = defineEmits<{
-        (event: "actions", ticket: Ticket): void;
-    }>();
-
     const formatDate = (date: string) => {
         if (!date) return '';
 
@@ -80,7 +76,7 @@
                         <TicketStatusPill :status="ticket.status" />
                     </td>
                     <td>
-                        {{ ticket.created_by.name}}
+                        {{ ticket.created_by.name }}
                     </td>
                     <td class="small-muted">
                         {{ formatDate(ticket.created_at) }}

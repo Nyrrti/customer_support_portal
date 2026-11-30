@@ -172,27 +172,6 @@
         font-size: var(--text-caption);
     }
 
-    .ticket-menu {
-        position: absolute;
-        top: 0.75rem;
-        right: 0.75rem;
-        display: grid;
-        place-items: center;
-        width: 2.5rem;
-        height: 2.5rem;
-        padding: 0;
-        border: 1.5px dashed var(--border-color-darker);
-        border-radius: 50%;
-        background: var(--bg-color-card);
-        color: var(--font-color-medium);
-        cursor: pointer;
-    }
-
-    .ticket-menu:focus-visible {
-        outline: 2px solid #4263eb;
-        outline-offset: 3px;
-    }
-
     .card-content {
         display: grid;
         gap: 0.8rem;
@@ -209,17 +188,6 @@
 
     .ticket-link:hover {
         text-decoration: underline;
-    }
-
-    .ticket-updated {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        padding-left: 1rem;
-        border-left: 1px solid var(--card-border);
-        color: var(--font-color-medium-light);
-        font-size: var(--text-label);
-        line-height: 1.5;
     }
 
     .users-row {
@@ -261,7 +229,6 @@
         color: var(--color-grey);
     }
 
-    .clock-icon,
     .category-icon {
         flex-shrink: 0;
         fill: none;
@@ -270,11 +237,6 @@
         stroke-linecap: round;
         stroke-linejoin: round;
         color: var(--font-color-medium-light);
-    }
-
-    .clock-icon {
-        width: 1.4rem;
-        height: 1.4rem;
     }
 
     .ticket-category {

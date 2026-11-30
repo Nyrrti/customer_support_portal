@@ -18,7 +18,7 @@ class VerifyEmailController extends Controller
      * @param string $id   The ID of the user to verify.
      * @param string $hash The SHA-1 hash of the user's email address.
      */
-    public function __invoke(string $id, string $hash) :RedirectResponse
+    public function __invoke(string $id, string $hash): RedirectResponse
     {
         $user = User::find($id);
 

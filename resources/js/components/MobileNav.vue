@@ -92,11 +92,7 @@
         <Transition name="dropdown">
             <div v-if="isOpen" id="mobile-nav-menu" class="nav-mobile-menu">
                 <div class="nav-list">
-                    <RouterLink to="/dashboard" class="nav-item" active-class="active">
-                        <span class="nav-icon">⌂</span>
-                        <span>Dashboard</span>
-                    </RouterLink>
-
+                    
                     <RouterLink to="/tickets" class="nav-item" active-class="active">
                         <span class="nav-icon">T</span>
                         <span>Tickets</span>

@@ -16,15 +16,6 @@
         <nav class="nav-list">
 
             <RouterLink
-                to="/dashboard"
-                class="nav-item"
-                active-class="active"
-            >
-                <span class="nav-icon">⌂</span>
-                <span>Dashboard</span>
-            </RouterLink>
-
-            <RouterLink
                 to="/tickets"
                 class="nav-item"
                 active-class="active"
