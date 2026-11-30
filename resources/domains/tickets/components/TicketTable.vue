@@ -73,7 +73,7 @@
                     </td>
 
                     <td>
-                        <TicketStatusPill :status="ticket.status" />
+                        <TicketStatusPill :status="ticket.status" mode="dot" />
                     </td>
                     <td>
                         {{ ticket.created_by.name }}
@@ -211,7 +211,7 @@
         justify-content: center;
         padding: 0.35rem 0.65rem;
         border-radius: 0.45rem;
-        font-size: var(--text-caption);
+        font-size: 0.8rem;
         font-weight: 500;
     }
 

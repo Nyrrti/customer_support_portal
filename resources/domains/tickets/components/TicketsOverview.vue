@@ -179,14 +179,6 @@
             padding: 1.5rem;
         }
 
-        .mobile {
-            display: none;
-        }
-
-        .desktop {
-            display: block;
-        }
-
         .overview-title {
             padding-bottom: 0;
         }
@@ -199,6 +191,18 @@
         .overview-ticket-button > .btn {
             flex: 0 0 auto;
             width: auto;
+        }
+    }
+    
+    /* The table needs enough width for all 8 columns */
+    @media (min-width: 1350px) {
+
+        .mobile {
+            display: none;
+        }
+
+        .desktop {
+            display: block;
         }
     }
 </style>

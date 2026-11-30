@@ -1,7 +1,6 @@
-
 <script setup lang="ts">
-    import { computed } from 'vue';
-    import type { TicketStatus } from '../../domains/tickets/types';
+    import { computed } from "vue";
+    import type { TicketStatus } from "../../domains/tickets/types";
 
     const props = withDefaults(defineProps<{
         status: TicketStatus;
@@ -20,21 +19,19 @@
 </script>
 
 <template>
-    <template>
     <span
-        v-if="variant === 'dot'"
+        v-if="mode === 'dot'"
         class="status-dot"
-        :class="`status-dot--${status}`"
-        :title="statusLabel"
-        role="img"
-        :aria-label="statusLabel"
-    ></span>
+        :class="`status--${status}`"
+    >
+        <span class="status-dot-mark" aria-hidden="true"></span>
+        {{ statusLabel }}
+    </span>
 
     <span
         v-else
         class="status-pill"
-        :class="`status-pill--${status}`"
-        aria-live="polite"
+        :class="`status--${status}`"
     >
         <svg
             class="status-pill-icon"
@@ -65,14 +62,24 @@
         <span>{{ statusLabel }}</span>
     </span>
 </template>
-</template>
 
 <style scoped>
-    .status-pill {
-        --color-open: #31906a;
-        --color-closed: #b44f4f;
-        --color-pending: #9b7c3a;
+    .status--pending {
+        --status-color: #9b7c3a;
+        --status-bg: #dcd5bb;
+    }
 
+    .status--open {
+        --status-color: #31906a;
+        --status-bg: #bbd4ca;
+    }
+
+    .status--closed {
+        --status-color: #b44f4f;
+        --status-bg: #dec2be;
+    }
+
+    .status-pill {
         display: inline-flex;
         align-items: center;
         align-self: flex-start;
@@ -80,25 +87,12 @@
         padding: 0.3rem 0.7rem;
         border: 1px solid currentColor;
         border-radius: 1rem;
+        color: var(--status-color);
+        background-color: var(--status-bg);
         font-size: 0.8rem;
         font-weight: 600;
         line-height: 1.4;
         white-space: nowrap;
-    }
-
-    .status-pill--pending {
-        color: var(--color-pending);
-        background-color: #dcd5bb;
-    }
-
-    .status-pill--open {
-        color: var(--color-open);
-        background-color: #bbd4ca;
-    }
-
-    .status-pill--closed {
-        color: var(--color-closed);
-        background-color: #dec2be;
     }
 
     .status-pill-icon {
@@ -106,5 +100,24 @@
         width: 0.85rem;
         height: 0.85rem;
         flex-shrink: 0;
+    }
+
+    .status-dot {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--status-color);
+        font-size: 0.8rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .status-dot-mark {
+        width: 0.55rem;
+        height: 0.55rem;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background-color: currentColor;
+        box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent);
     }
 </style>
