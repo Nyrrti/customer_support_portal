@@ -8,8 +8,10 @@
     const loading = ref(true);
     const loadFailed = ref(false);
 
+    /** All tickets, newest first. */
     const tickets = computed<Ticket[]>(() =>
         Object.values(ticketStore.getters.all.value)
+            .sort((a, b) => b.created_at.localeCompare(a.created_at))
     );
 
     /**

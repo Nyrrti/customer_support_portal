@@ -22,7 +22,6 @@ class NoteController extends Controller
 
         $notes = $ticket->notes()
             ->with("user")
-            ->orderBy("created_at", "asc")
             ->get();
 
         return NoteResource::collection($notes);

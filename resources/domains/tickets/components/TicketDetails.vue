@@ -40,6 +40,7 @@
     const admins = computed(() =>
         Object.values(userStore.getters.all.value)
             .filter(user => user.is_admin)
+            .sort((a, b) => a.name.localeCompare(b.name))
     );
 
     /**

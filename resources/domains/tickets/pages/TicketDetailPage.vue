@@ -28,20 +28,18 @@
         ticketStore.getters.getById(ticketId.value).value
     );
 
-    /**
-     * Notes belonging to the ticket currently on screen.
-     */
+    /** Notes for this ticket, oldest first (sorted by created_at). */
     const notes = computed(() =>
         Object.values(noteStore.getters.all.value)
             .filter(note => note.ticket_id === ticketId.value)
+            .sort((a, b) => a.created_at.localeCompare(b.created_at))
     );
     
-    /**
-     * Replies belonging to the ticket currently on screen.
-     */
+    /** Replies for this ticket, oldest first (sorted by created_at). */
     const replies = computed(() =>
         Object.values(replyStore.getters.all.value)
             .filter(reply => reply.ticket_id === ticketId.value)
+            .sort((a, b) => a.created_at.localeCompare(b.created_at))
     );
 
     const loading = ref(true);

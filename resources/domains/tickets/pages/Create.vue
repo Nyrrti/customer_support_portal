@@ -33,6 +33,7 @@
     // Read the state
     const categories = computed<Category[]>(() =>
         Object.values(categoryStore.getters.all.value)
+        .sort((a, b) => a.title.localeCompare(b.title))
     );
 
     /**

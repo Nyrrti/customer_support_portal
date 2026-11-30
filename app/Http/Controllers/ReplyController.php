@@ -21,7 +21,6 @@ class ReplyController extends Controller
 
         $replies = $ticket->replies()
             ->with("user")
-            ->orderBy("created_at", "asc")
             ->get();
 
         return ReplyResource::collection($replies);

@@ -12,6 +12,7 @@
     // Read the state
     const users = computed<User[]>(() =>
         Object.values(userStore.getters.all.value)
+        .sort((a, b) => a.first_name.localeCompare(b.first_name))
     );
 
     /**

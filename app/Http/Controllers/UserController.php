@@ -15,7 +15,7 @@ class UserController extends Controller
 {
     public function index(Request $request) {
 
-        return UserResource::collection(User::orderBy("first_name")->get());
+        return UserResource::collection(User::all());
     }
 
     public function show(User $user)

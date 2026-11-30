@@ -13,9 +13,7 @@ class CategoryController extends Controller
     {
         $this->authorize("viewAny", Category::class);
 
-        return CategoryResource::collection(
-            Category::orderBy("title")->get()
-        );
+        return CategoryResource::collection(Category::all());
     }
 
     // CREATE

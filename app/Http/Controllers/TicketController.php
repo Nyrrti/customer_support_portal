@@ -26,7 +26,6 @@ class TicketController extends Controller
             $query->where("created_by_id", $user->id);
         }
 
-        $query->orderBy("created_at", "desc");
         return TicketResource::collection($query->get());
        
     }
