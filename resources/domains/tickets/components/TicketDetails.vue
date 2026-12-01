@@ -301,7 +301,7 @@
         background-color: var(--bg-ticket-card);
         background: linear-gradient(
             110deg,
-            #1b4682,
+            #234e8b,
             #244e88 50%,
             #2d5690 100%
         );

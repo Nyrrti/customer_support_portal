@@ -44,8 +44,7 @@
                 </RouterLink>
                <div class="ticket-update-section content-border pb-3">
                     <TicketStatusPill :status="ticket.status" />
-
-                    <div class="ticket-dates">
+                    <div class="ticket-dates pt-1">
                         <div class="date-item">
                             <span class="date-label">Created</span>
                             <span class="date-value">
@@ -121,10 +120,10 @@
 
 <style scoped>
     .ticket-card {
-        --card-border: #22416f;
+        --card-border: #4c6c9b;
         --ticket-card-border-dark: #597db1;
-        --bg-ticket-card: #1f3e6b;
-        --bg-footer: #bac5d3;
+        --bg-ticket-card: #2d5690;
+        --bg-footer: #c7cfdb;
     
         width: 100%;
         max-width: 800px;
@@ -143,8 +142,8 @@
         border-radius: 1.25rem 1.25rem 0rem 0rem;
         background: linear-gradient(
             110deg,
-            #1a3a66 40%,
-            transparent 100%
+            #234e8b 30%,
+            transparent 75%
         );
     }
 

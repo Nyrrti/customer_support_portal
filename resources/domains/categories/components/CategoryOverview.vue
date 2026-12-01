@@ -67,6 +67,7 @@
                                 params: { id: category.id }, 
                             }"
                             :label="category.title"
+                            mode="dark"
                             :deleting="deleting"
                             @delete="emit('delete', category)"
                         />

@@ -1,18 +1,33 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+
+    const search = defineModel<string>({
+        default: ""
+    });
+
+    const sortOrder = defineModel<string>("sortOrder", {
+        default: "newest"
+    });
+
+</script>
 
 <template>
     <div class="section">
         <div class="header-search-bar">
-            <input class="search-bar" placeholder="Search">
+            <input
+                v-model="search"
+                type="text"
+                class="search-bar" 
+                placeholder="Search tickets..."
+             >
         </div>
         <div class="button-section">
             <button class="btn filter">
                &#9947; Filters
             </button>
-            <select class="select-dark">
-                <option>
-                    Newest Created
-                </option>
+            <select class="select-dark" v-model="sortOrder">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="updated">Recently Updated</option>
             </select>
         </div>
     </div>
@@ -54,6 +69,13 @@
         color: var(--font-color-light);
         flex: 1;
         
+    }
+
+    input.search-bar:focus,
+    input.search-bar:focus-visible {
+        border: 1px solid #ffbe4d;
+        outline: 1px solid #ffbe4d;
+        outline-offset: -1px;
     }
 
     .select-dark {

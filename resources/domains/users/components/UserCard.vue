@@ -38,6 +38,7 @@
                     :edit-to="{ name: 'edit-user', params: { id: user.id } }"
                     :label="`user ${user.name}`"
                     align="end"
+                    mode="light"
                     :deleting="deleting"
                     @delete="emit('delete', user)"
                 />
@@ -86,6 +87,7 @@
         --card-border: #3b68a5;
         --card-border-dashed: #597db1;
         --bg-user-card: #2d5690;
+        --bg-user-card-light: #d3dae5;
 
         list-style: none;
         margin: 0;
@@ -103,12 +105,13 @@
         overflow: hidden;
     }
 
+    /* Top block */
     .card-top {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
         gap: 0.85rem;
-        padding: 1rem 1rem 0.9rem;
+        padding: 1.35rem 1rem;
     }
 
     .avatar {
@@ -167,7 +170,7 @@
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
-        padding: 0.8rem 1rem;
+        padding: 1rem 1rem;
         border-top: 1px dashed var(--card-border-dashed);
         background: var(--bg-color-card-medium);
     }

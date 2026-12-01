@@ -3,13 +3,18 @@
     import TicketCard from "./TicketCard.vue";
     import type { Ticket } from "../types";
     import SearchFilter from "../../../js/components/SearchFilter.vue";
+    import { useTicketFilters } from "../../../js/composables/useTicketFilters";
+    import { toRef } from "vue";
 
     /** Data and request state given by the parent page. */
-    defineProps<{
+    const props = defineProps<{
         tickets: Ticket[];
         loading: boolean;
         loadFailed: boolean;
     }>();
+
+    const { search, sortOrder, filteredTickets } =
+    useTicketFilters(toRef(props, "tickets"));
 
 </script>
 
@@ -33,7 +38,10 @@
                     </div>
                 </div>
 
-                <SearchFilter />
+                <SearchFilter
+                    v-model="search"
+                    v-model:sort-order="sortOrder"
+                />
             </div>
 
             <section
@@ -49,7 +57,10 @@
                 <h2>Could not load tickets</h2>
                 <p>Please refresh the page to try again.</p>
             </section>
-
+            <section v-else-if="filteredTickets.length === 0" class="ticket-state">
+                <h2>No tickets found</h2>
+                <p>Try another search.</p>
+            </section>
             <section
                 v-else-if="tickets.length === 0"
                 class="ticket-state"
@@ -60,15 +71,15 @@
 
             <template v-else>
                 <div class="mobile">
-                    <TicketCard :tickets="tickets" />
+                    <TicketCard :tickets="filteredTickets" />
                 </div>
 
                 <div class="desktop">
-                    <TicketTable :tickets="tickets" />
+                    <TicketTable :tickets="filteredTickets" />
                 </div>
 
                 <div class="overview-footer">
-                    <p>Showing {{ tickets.length }} tickets</p>
+                    <p>Showing {{ filteredTickets.length }} tickets</p>
                 </div>
             </template>
         </div>

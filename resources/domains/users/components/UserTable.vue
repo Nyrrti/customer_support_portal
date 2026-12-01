@@ -62,6 +62,7 @@
                             :edit-to="{ name: 'edit-user', params: { id: user.id } }"
                             label="user"
                             align="end"
+                            mode="dark"
                             :deleting="deleting"
                             @delete="emit('delete', user)"
                         />   

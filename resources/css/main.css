@@ -21,7 +21,7 @@
     --color-purple: #6d52da;
     --color-grey: #6e6f72;
     --color-red: #de4646;
-
+    
     --sidebar-glow: rgb(39, 108, 212);
     --sidebar-glow-purple: rgb(78, 56, 221);
     
@@ -79,8 +79,6 @@
     --font-family-subtitle: "Space Grotesk", sans-serif;
     --font-family-body: Inter, "Segoe UI", sans-serif;
 
-
-    
 }
 
 *,

@@ -14,10 +14,15 @@
 
         /** Horizontal alignment of the buttons. */
         align?: "start" | "end";
+
+        /** Dark or light buttons */
+        mode?: "light" | "dark";
+
     }>(), {
         label: "item",
         deleting: false,
         align: "end",
+        mode:"dark",
     });
 
     /**
@@ -30,7 +35,11 @@
 </script>
 
 <template>
-    <div class="actions" :class="{ 'is-end': align === 'end' }">
+    <div class="actions" :class="[
+        { 'is-end': align === 'end' },
+        `mode-${mode}`
+        ]"
+    >
     <RouterLink
       :to="editTo"
       class="icon-btn edit"
@@ -64,6 +73,17 @@
 </template>
 
 <style scoped>
+    /* Light buttons */
+    .mode-light .icon-btn {
+        color: #b3c2d5;
+    }
+
+    /* Dark buttons */
+    .mode-dark .icon-btn {
+        color: var(--color-grey);
+    }
+   
+
     .actions {
         display: flex;
         gap: 0.8rem;
@@ -85,7 +105,7 @@
         border: 1px solid transparent;
         border-radius: 0.6rem;
         background: transparent;
-        color: var(--color-grey);
+        
         text-decoration: none;
         cursor: pointer;
         transition: background 0.15s, color 0.15s, transform 0.1s;
